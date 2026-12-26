@@ -20,7 +20,15 @@ Create a fan account from **Sign in → Create account**. Fans can pick an open 
 
 Copy `.env.example` to `.env` and fill in the settings you want to use. Environment variables take precedence. The first startup with both `ADMIN_EMAIL` and `ADMIN_PASSWORD` creates a separate admin account. Sign in through the normal API to get its bearer token for the manual simulation endpoint. The admin password needs at least 12 characters. Signup always creates a fan account.
 
-For model-driven commentary, Q&A routing, chat moderation, and summary ordering, set `LLM_API_URL`, `LLM_MODEL`, and your provider's `LLM_API_KEY`. Use a fast model that accepts the OpenAI-compatible chat request format. Supported endpoint examples are `https://api.groq.com/openai/v1/chat/completions` and `https://generativelanguage.googleapis.com/v1beta/openai/chat/completions`. [Groq compatibility](https://console.groq.com/docs/openai) · [Gemini compatibility](https://aistudio.google.com/docs/openai)
+For model-driven commentary, Q&A routing, chat moderation, and summary ordering, set the provider URL, model, and key in your local `.env`. Gemini is supported through its OpenAI-compatible endpoint. [Gemini API compatibility](https://aistudio.google.com/docs/openai)
+
+~~~dotenv
+LLM_API_URL=https://generativelanguage.googleapis.com/v1beta/openai/chat/completions
+LLM_MODEL=gemini-3.1-flash-lite
+LLM_API_KEY=
+~~~
+
+Create a key in a Free-tier project, save it in `LLM_API_KEY`, and restart the server. After a live delivery, check `recentBalls` in `GET /api/matches/demo`. A delivery with `commentarySource: "llm"` confirms the provider supplied its commentary choice. At the default ball interval, commentary uses about 24 requests per minute. [Google AI Studio API keys](https://aistudio.google.com/apikey) · [Project rate limits](https://aistudio.google.com/rate-limit)
 
 The app starts with local cricket phrases, fact lookup, and a chat abuse filter when model settings are blank. Those paths also handle provider timeouts and invalid replies. Local chat filtering covers common abuse patterns. Integration tests exercise the model protocol with a simulated provider.
 
